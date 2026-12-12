@@ -1303,12 +1303,15 @@
                 } catch (e) {}
             }
 
+            const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzpIYERPEIHUd6JU0iPAfA62DCABPbkee_9_O1gWBT9-4-WvePp7vcUUpQsos15UHLZZA/exec';
+            const DEFAULT_PUBLIC_URL = 'https://lulewacha-ranisavljevic.github.io/lulewacha-tiket/';
+
             function getGasUrl() {
                 try {
-                    return (localStorage.getItem(STORAGE_GAS_URL_KEY) || '').trim();
-                } catch (e) {
-                    return '';
-                }
+                    const saved = (localStorage.getItem(STORAGE_GAS_URL_KEY) || '').trim();
+                    if (saved) return saved;
+                } catch (e) {}
+                return DEFAULT_GAS_URL.includes('OVDE_NAL') ? '' : DEFAULT_GAS_URL.trim();
             }
 
             function setGasUrl(url) {
@@ -2000,7 +2003,7 @@
                     } catch (e) {}
                 }
                 if (!targetUrl) {
-                    targetUrl = window.location.href;
+                    targetUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? window.location.href : DEFAULT_PUBLIC_URL;
                 }
 
                 input.value = targetUrl;
