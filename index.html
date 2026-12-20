@@ -1302,21 +1302,16 @@
                     localStorage.setItem(STORAGE_TICKETS_KEY, JSON.stringify(list));
                 } catch (e) {}
             }
+const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzpIYERPEIHUd6JU0iPAfA62DCABPbkee_9_O1gWBT9-4-WvePp7vcUUpQsos15UHLZZA/exec';
 
-            function getGasUrl() {
-                try {
-                    return (localStorage.getItem(STORAGE_GAS_URL_KEY) || '').trim();
-                } catch (e) {
-                    return '';
-                }
-            }
-
-            function setGasUrl(url) {
-                try {
-                    localStorage.setItem(STORAGE_GAS_URL_KEY, (url || '').trim());
-                } catch (e) {}
-            }
-
+function getGasUrl() {
+    try {
+        const saved = (localStorage.getItem(STORAGE_GAS_URL_KEY) || '').trim();
+        return saved || DEFAULT_GAS_URL;
+    } catch (e) {
+        return DEFAULT_GAS_URL;
+    }
+}
             // Jednostavan i pouzdan generator QR koda (ISO/IEC 18004, byte mode, ECC L, verzije 1–7) na HTML5 canvasu
             function drawQrCodeOnCanvas(canvas, text) {
                 if (!canvas) return;
