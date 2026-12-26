@@ -121,7 +121,10 @@
         .matches-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px; }
         @media (min-width: 768px) { .matches-grid { grid-template-columns: 1fr 1fr; } }
 
-        .match-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+        .match-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 16px; position: relative; }
+        .match-card.locked { opacity: 0.58; border-color: rgba(248, 113, 113, 0.45); }
+        .lock-note { font-size: 12px; font-weight: 700; color: var(--danger); margin-top: 4px; }
+
         .match-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #27272a; }
         .rakija-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-light); }
         .match-name { font-size: 17px; font-weight: 800; color: #ffffff; margin-top: 3px; }
@@ -342,11 +345,12 @@
                 </div>
 
                 <div class="matches-grid">
-                    <div class="match-card">
+                    <div id="m1Card" class="match-card">
                         <div class="match-top">
                             <div>
                                 <div class="rakija-tag">ZA RAKIJU OD KRUŠKE</div>
                                 <div class="match-name">NEWCASTLE – MANCHESTER CITY <span class="match-time">(21:00)</span></div>
+                                <div id="m1LockNote" class="lock-note hidden">Utakmica je počela (21:00) — uplata zatvorena.</div>
                             </div>
                             <span class="fruit-pill">Kruška</span>
                         </div>
@@ -385,11 +389,12 @@
                         </div>
                     </div>
 
-                    <div class="match-card">
+                    <div id="m2Card" class="match-card">
                         <div class="match-top">
                             <div>
                                 <div class="rakija-tag">ZA RAKIJU OD KAJSIJE</div>
                                 <div class="match-name">STANDARD – ROYAL UNION <span class="match-time">(20:45)</span></div>
+                                <div id="m2LockNote" class="lock-note hidden">Utakmica je počela (20:45) — uplata zatvorena.</div>
                             </div>
                             <span class="fruit-pill">Kajsija</span>
                         </div>
@@ -454,6 +459,7 @@
                         <p style="font-size:12px; color:#a1a1aa;">Hronološki redosled po vremenu predaje (1, 2, 3...)</p>
                     </div>
                     <div class="toolbar-actions">
+                        <button id="toggleManualUnlockBtn" type="button" class="btn-small-dark">Otključaj utakmice</button>
                         <button id="openQrBtn" type="button" class="btn-small-dark">QR kod za goste</button>
                         <button id="copyAllBtn" type="button" class="btn-small-dark">Kopiraj spisak</button>
                         <button id="exportCsvBtn" type="button" class="btn-small-gold">Izvezi CSV</button>
@@ -609,6 +615,10 @@
             const STORAGE_GAS_URL_KEY = 'lulewacha_gustav_gas_url_v1';
             const STORAGE_QR_URL_KEY = 'lulewacha_gustav_qr_url_v1';
 
+            const KICKOFF_M2 = new Date(2026, 11, 26, 20, 45, 0).getTime(); // Standard - Union (20:45)
+            const KICKOFF_M1 = new Date(2026, 11, 26, 21, 0, 0).getTime();  // Newcastle - City (21:00)
+            let manualUnlockMatches = false;
+
             window.LulewachaApp = { tickets: [] };
             const picks = { m1_ht: '', m1_ft: '', m2_ht: '', m2_ft: '' };
             let isAdminUnlocked = false;
@@ -650,12 +660,50 @@
                     .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
             }
 
+            function enforceKickoffLocks() {
+                const nowTs = Date.now();
+                const lockM2 = !manualUnlockMatches && nowTs >= KICKOFF_M2;
+                const lockM1 = !manualUnlockMatches && nowTs >= KICKOFF_M1;
+
+                const m1Card = document.getElementById('m1Card');
+                const m2Card = document.getElementById('m2Card');
+                const m1Note = document.getElementById('m1LockNote');
+                const m2Note = document.getElementById('m2LockNote');
+
+                if (m1Card) {
+                    m1Card.classList.toggle('locked', lockM1);
+                    m1Card.querySelectorAll('button, input').forEach(el => { el.disabled = lockM1; });
+                }
+                if (m1Note) m1Note.classList.toggle('hidden', !lockM1);
+
+                if (m2Card) {
+                    m2Card.classList.toggle('locked', lockM2);
+                    m2Card.querySelectorAll('button, input').forEach(el => { el.disabled = lockM2; });
+                }
+                if (m2Note) m2Note.classList.toggle('hidden', !lockM2);
+
+                const submitBtn = document.getElementById('submitBtn');
+                if (submitBtn && !submitBtn.textContent.includes('SLANJE')) {
+                    if (lockM1 && lockM2) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'UTAKMICE SU POČELE — UPLATA ZAVRŠENA';
+                    } else {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'PREDAJ TIKET';
+                    }
+                }
+            }
+
             function updateClock() {
                 const clockEl = document.getElementById('liveClock');
                 if (clockEl) clockEl.textContent = formatTime(new Date());
             }
             updateClock();
-            setInterval(updateClock, 1000);
+            enforceKickoffLocks();
+            setInterval(() => {
+                updateClock();
+                enforceKickoffLocks();
+            }, 1000);
 
             function loadLocalTickets() {
                 try {
@@ -800,6 +848,7 @@
                 const groupName = group.getAttribute('data-group');
                 group.querySelectorAll('.pick-btn').forEach(function (btn) {
                     btn.addEventListener('click', function () {
+                        if (btn.disabled) return;
                         const val = btn.getAttribute('data-val');
                         if (picks[groupName] === val) {
                             picks[groupName] = '';
@@ -837,6 +886,11 @@
             document.getElementById('ticketForm').addEventListener('submit', async function (e) {
                 e.preventDefault();
                 clearAlert();
+                enforceKickoffLocks();
+
+                const nowTs = Date.now();
+                const lockM2 = !manualUnlockMatches && nowTs >= KICKOFF_M2;
+                const lockM1 = !manualUnlockMatches && nowTs >= KICKOFF_M1;
 
                 const nameInput = document.getElementById('guestName');
                 const phoneInput = document.getElementById('guestPhone');
@@ -847,16 +901,21 @@
                 if (!guestName) { showAlert('Upiši svoje ime pre predaje tiketa.', 'error'); nameInput.focus(); return; }
                 if (!phoneKey || phoneKey.length < 8) { showAlert('Upiši ispravan broj telefona.', 'error'); phoneInput.focus(); return; }
 
-                const m1H = document.getElementById('m1Home').value.trim();
-                const m1A = document.getElementById('m1Away').value.trim();
-                const m2H = document.getElementById('m2Home').value.trim();
-                const m2A = document.getElementById('m2Away').value.trim();
+                const m1H = lockM1 ? '' : document.getElementById('m1Home').value.trim();
+                const m1A = lockM1 ? '' : document.getElementById('m1Away').value.trim();
+                const m2H = lockM2 ? '' : document.getElementById('m2Home').value.trim();
+                const m2A = lockM2 ? '' : document.getElementById('m2Away').value.trim();
+
+                const m1HtVal = lockM1 ? '' : picks.m1_ht;
+                const m1FtVal = lockM1 ? '' : picks.m1_ft;
+                const m2HtVal = lockM2 ? '' : picks.m2_ht;
+                const m2FtVal = lockM2 ? '' : picks.m2_ft;
 
                 if ((m1H !== '' && m1A === '') || (m1H === '' && m1A !== '')) { showAlert('Upiši oba broja za rezultat prve utakmice.', 'error'); return; }
                 if ((m2H !== '' && m2A === '') || (m2H === '' && m2A !== '')) { showAlert('Upiši oba broja za rezultat druge utakmice.', 'error'); return; }
 
-                const hasTip = picks.m1_ht || picks.m1_ft || (m1H !== '' && m1A !== '') || picks.m2_ht || picks.m2_ft || (m2H !== '' && m2A !== '');
-                if (!hasTip) { showAlert('Odigraj bar jedan tip pre predaje tiketa.', 'error'); return; }
+                const hasTip = m1HtVal || m1FtVal || (m1H !== '' && m1A !== '') || m2HtVal || m2FtVal || (m2H !== '' && m2A !== '');
+                if (!hasTip) { showAlert('Odigraj bar jedan tip na aktivnoj utakmici pre predaje tiketa.', 'error'); return; }
 
                 const duplicatePhone = window.LulewachaApp.tickets.find(t => (t.phoneKey || normalizePhone(t.phone || '')) === phoneKey);
                 if (duplicatePhone) {
@@ -876,8 +935,8 @@
                     phoneKey,
                     timestamp: now.getTime(),
                     timeStr: formatTime(now),
-                    m1: { ht: picks.m1_ht || '', ft: picks.m1_ft || '', home: m1H !== '' ? parseInt(m1H, 10) : null, away: m1A !== '' ? parseInt(m1A, 10) : null },
-                    m2: { ht: picks.m2_ht || '', ft: picks.m2_ft || '', home: m2H !== '' ? parseInt(m2H, 10) : null, away: m2A !== '' ? parseInt(m2A, 10) : null }
+                    m1: { ht: m1HtVal || '', ft: m1FtVal || '', home: m1H !== '' ? parseInt(m1H, 10) : null, away: m1A !== '' ? parseInt(m1A, 10) : null },
+                    m2: { ht: m2HtVal || '', ft: m2FtVal || '', home: m2H !== '' ? parseInt(m2H, 10) : null, away: m2A !== '' ? parseInt(m2A, 10) : null }
                 };
 
                 window.LulewachaApp.tickets.push(ticketObj);
@@ -888,8 +947,7 @@
                 await sendTicketToGas(ticketObj);
                 renderReceipt(ticketObj);
                 showAlert('Tiket je uspešno predat!', 'success');
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'PREDAJ TIKET';
+                enforceKickoffLocks();
             });
 
             function resetFormForNextGuest() {
@@ -900,6 +958,7 @@
                 document.querySelectorAll('.pick-btn').forEach(b => b.classList.remove('active'));
                 document.getElementById('receiptSection').classList.add('hidden');
                 document.getElementById('ticketForm').classList.remove('hidden');
+                enforceKickoffLocks();
             }
             document.getElementById('nextGuestBtn').addEventListener('click', resetFormForNextGuest);
             document.getElementById('resetGuestDeviceBtn').addEventListener('click', resetFormForNextGuest);
@@ -914,6 +973,13 @@
                     window.renderAdminDashboard();
                     fetchTicketsFromGas(false);
                 }
+            });
+
+            document.getElementById('toggleManualUnlockBtn').addEventListener('click', function () {
+                manualUnlockMatches = !manualUnlockMatches;
+                this.textContent = manualUnlockMatches ? 'Zaključaj utakmice' : 'Otključaj utakmice';
+                enforceKickoffLocks();
+                showAlert(manualUnlockMatches ? 'Utakmice su ručno otključane.' : 'Vraćeno automatsko zaključavanje po vremenu.', 'success');
             });
 
             function handlePinUnlock() {
