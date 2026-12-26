@@ -437,4 +437,1975 @@
         }
 
         .pick-btn.active {
-            background: linear-gradient(135deg, #f3d478 0%,
+            background: linear-gradient(135deg, #f3d478 0%, #d4af37 60%, #a87b16 100%);
+            color: #09090b;
+            border-color: #fef08a;
+            font-weight: 900;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+        }
+
+        /* Polja za tačan rezultat */
+        .score-box {
+            background: var(--bg-input);
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .score-team {
+            flex: 1;
+            text-align: center;
+        }
+
+        .score-team label {
+            display: block;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .score-input {
+            width: 100%;
+            text-align: center;
+            padding: 10px 6px;
+            border-radius: 10px;
+            background: #141417;
+            border: 1px solid #3f3f46;
+            color: #ffffff;
+            font-size: 19px;
+            font-weight: 800;
+            outline: none;
+        }
+
+        .score-input:focus {
+            border-color: var(--gold-mid);
+        }
+
+        .score-colon {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-mid);
+            margin-top: 18px;
+        }
+
+        /* Glavno zlatno dugme za predaju */
+        .btn-gold-submit {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #f3d478 0%, #d4af37 50%, #a57915 100%);
+            color: #09090b;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.4);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-gold-submit:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .btn-gold-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Potvrda predatog tiketa */
+        .receipt-card {
+            background: linear-gradient(180deg, #18181b 0%, #0e0e11 100%);
+            border: 1px solid var(--border-gold-strong);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .receipt-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #27272a;
+            margin-bottom: 14px;
+        }
+
+        .badge-confirmed {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: var(--success);
+            margin-bottom: 6px;
+        }
+
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        @media (min-width: 640px) {
+            .receipt-summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .receipt-match-box {
+            background: #09090b;
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            color: #d4d4d8;
+        }
+
+        /* Centralni ekran organizatora */
+        .hidden {
+            display: none !important;
+        }
+
+        .pin-box {
+            max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 24px 18px;
+        }
+
+        .pin-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+
+        .admin-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-small-gold {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #f3d478 0%, #d4af37 100%);
+            color: #09090b;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-small-dark {
+            padding: 9px 14px;
+            border-radius: 10px;
+            background: #1f1f23;
+            border: 1px solid #3f3f46;
+            color: var(--gold-light);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* QR panel */
+        .qr-panel {
+            text-align: center;
+            border: 1px solid var(--border-gold-strong);
+        }
+
+        .qr-frame {
+            display: inline-block;
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 16px;
+            margin: 12px 0;
+        }
+
+        .qr-url-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 480px;
+            margin: 8px auto 0;
+        }
+
+        /* Tabela tiketa uživo */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid #27272a;
+            background: #0d0d10;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th {
+            background: #18181c;
+            color: var(--gold-light);
+            font-weight: 700;
+            padding: 11px 12px;
+            border-bottom: 1px solid #27272a;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #1f1f24;
+            color: #e4e4e7;
+            vertical-align: middle;
+        }
+
+        tr.winner-row {
+            background: rgba(212, 175, 55, 0.12);
+        }
+
+        .prize-tag {
+            display: inline-block;
+            background: var(--gold-mid);
+            color: #09090b;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin: 2px 3px 2px 0;
+        }
+
+        .btn-del {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .btn-del:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        /* Obračun dobitnika */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (min-width: 700px) {
+            .calc-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .calc-box {
+            background: var(--bg-input);
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .calc-inputs-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.2fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .mini-select, .mini-num {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            background: #141417;
+            border: 1px solid #3f3f46;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .winners-results-box {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #09090b;
+            border: 1px solid var(--border-gold);
+            font-size: 13.5px;
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid #27272a;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        footer strong {
+            color: var(--gold-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Gornja navigaciona traka -->
+        <div class="top-bar">
+            <div class="status-pill">
+                <span id="syncDot" class="status-dot"></span>
+                <span id="syncText">Spremno • Lokalni režim</span>
+            </div>
+            <button id="toggleViewBtn" type="button" class="btn-outline-gold">
+                <span id="toggleViewLabel">Centralni ekran / Organizator</span>
+            </button>
+        </div>
+
+        <!-- Zaglavlje brenda LULEWACHA sa vektorskom zlatnom krunom -->
+        <header class="brand-header">
+            <svg class="crown-svg" viewBox="0 0 200 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lulewacha zlatna kruna">
+                <defs>
+                    <linearGradient id="crownGold" x1="20" y1="15" x2="180" y2="85" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#9B7028"/>
+                        <stop offset="30%" stop-color="#F3D478"/>
+                        <stop offset="55%" stop-color="#D4AF37"/>
+                        <stop offset="85%" stop-color="#8A611C"/>
+                        <stop offset="100%" stop-color="#5E4011"/>
+                    </linearGradient>
+                </defs>
+                <!-- Kruna sa 5 šiljaka -->
+                <path d="M52 78 L26 34 L62 54 L69 18 L85 49 L100 13 L115 49 L131 18 L138 54 L174 34 L148 78 Q100 71 52 78 Z" fill="url(#crownGold)"/>
+                <path d="M50 82 Q100 75 150 82 L148 86 Q100 79 52 86 Z" fill="url(#crownGold)"/>
+                <!-- Zlatni kružići na vrhovima krune -->
+                <circle cx="24" cy="30" r="4.8" fill="#B58734"/>
+                <circle cx="69" cy="13" r="4.8" fill="#E8CA64"/>
+                <circle cx="100" cy="8" r="5.2" fill="#F6DC84"/>
+                <circle cx="131" cy="13" r="4.8" fill="#CFA33B"/>
+                <circle cx="176" cy="30" r="4.8" fill="#755117"/>
+            </svg>
+            <h1 class="brand-title">LULEWACHA</h1>
+            <p class="brand-subtitle">TIKET — 10 GODINA DESTILERIJE</p>
+            <p class="brand-meta">Subota, 26. decembar 2026. od 20:00h • Kafić „Gustav“, Sremčica</p>
+            <div class="promo-badge">
+                <span>Promo čašica (30 ml): <strong>200 RSD</strong></span>
+            </div>
+        </header>
+
+        <!-- Upozorenje ako se stranica otvara preko file:// -->
+        <div id="fileProtocolBanner" class="file-warning" role="status">
+            <strong>Napomena za QR kod i mobilne telefone:</strong> Stranica je trenutno otvorena lokalno (<code>file://</code>). Da bi gosti skeniranjem QR koda otvorili tiket na svojim telefonima i slali tikete na centralni ekran, objavi ovaj fajl na javni <strong>https://</strong> link (ili upiši svoj <code>https://</code> link u QR generatoru u panelu organizatora).
+        </div>
+
+        <!-- Poruka za obaveštenja -->
+        <div id="alertBox" class="alert-box" role="alert"></div>
+
+        <!-- ========================================================= -->
+        <!-- POGLED 1: TIKET ZA GOSTE (PODRAZUMEVANI PRIKAZ)            -->
+        <!-- ========================================================= -->
+        <main id="guestView">
+            <!-- Pravila igre -->
+            <section class="card">
+                <button id="toggleRulesBtn" type="button" class="card-header-toggle">
+                    <span>Pravila igre — Lulewacha tiket</span>
+                    <span id="rulesToggleText" style="font-size:12px; text-decoration:underline;">Sakrij</span>
+                </button>
+                <div id="rulesBody" class="rules-list">
+                    <div class="rule-item">
+                        <span class="rule-bullet">•</span>
+                        <div><strong>50 ml bez ograničenja:</strong> Svako ko pogodi ishod (<strong>1/X/2</strong>) na <strong>poluvremenu</strong> ili na <strong>kraju utakmice</strong> dobija <strong>50 ml</strong> rakije za koju je igrao (<strong>rakija od kruške</strong> za <em>Newcastle United – Manchester City</em>, <strong>rakija od kajsije</strong> za <em>Standard – Royal Union Saint-Gilloise</em>).</div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-bullet">•</span>
+                        <div><strong>Cela flaša (samo 2 flaše):</strong> Tačan rezultat na kraju utakmice donosi <strong>celu flašu</strong> odgovarajuće rakije — dele se <strong>samo dve flaše</strong> ukupno, a prednost imaju oni koji <strong>ranije predaju</strong> tiket.</div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-bullet">•</span>
+                        <div><strong>Ako nema tačnog rezultata:</strong> Prednost imaju oni koji su <strong>prvi predali</strong> i oni sa <strong>najsličnijim rezultatom</strong> (npr. ako je kraj <strong>1:1</strong>, najbliži dobitku su oni koji su upisali <strong>2:1</strong>, <strong>1:2</strong>, <strong>1:0</strong> ili <strong>0:1</strong>).</div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-bullet">•</span>
+                        <div><strong>Jedan tiket po gostu:</strong> Svaki gost ima pravo da preda <strong>samo jedan tiket</strong>, uz upisano ime, broj telefona i vreme predaje pre početka meča (promo čašica 30 ml: <strong>200 RSD</strong>).</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Potvrda nakon predaje tiketa -->
+            <section id="receiptSection" class="receipt-card hidden">
+                <div class="receipt-top">
+                    <div>
+                        <span class="badge-confirmed">Tiket uspešno zabeležen</span>
+                        <h2 style="font-size:19px; font-weight:800; color:#fff;">Potvrda predatog tiketa</h2>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:11px; color:#a1a1aa; text-transform:uppercase;">Vreme predaje</div>
+                        <div id="recTime" class="clock-value">--:--:--</div>
+                    </div>
+                </div>
+
+                <div style="background:#09090b; border:1px solid #27272a; border-radius:10px; padding:10px 14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                    <div>
+                        <span style="font-size:13px; color:#a1a1aa;">Ime gosta:</span>
+                        <strong id="recName" style="font-size:16px; color:#f3d478; margin-left:6px;">—</strong>
+                    </div>
+                    <div>
+                        <span style="font-size:13px; color:#a1a1aa;">Telefon:</span>
+                        <strong id="recPhone" style="font-size:14px; color:#ffffff; margin-left:6px;">—</strong>
+                    </div>
+                </div>
+
+                <div class="receipt-summary-grid">
+                    <div class="receipt-match-box">
+                        <div style="font-size:11px; font-weight:800; color:#f3d478; text-transform:uppercase;">Za rakiju od kruške</div>
+                        <div style="font-weight:800; color:#fff; margin-top:2px;">NEWCASTLE – MANCHESTER CITY (21:00)</div>
+                        <div class="receipt-row"><span>Poluvreme (1/X/2):</span> <strong id="recM1HT" style="color:#f3d478;">-</strong></div>
+                        <div class="receipt-row"><span>Kraj (1/X/2):</span> <strong id="recM1FT" style="color:#f3d478;">-</strong></div>
+                        <div class="receipt-row"><span>Tačan rezultat:</span> <strong id="recM1Score" style="color:#fff;">-</strong></div>
+                    </div>
+                    <div class="receipt-match-box">
+                        <div style="font-size:11px; font-weight:800; color:#f3d478; text-transform:uppercase;">Za rakiju od kajsije</div>
+                        <div style="font-weight:800; color:#fff; margin-top:2px;">STANDARD – ROYAL UNION (20:45)</div>
+                        <div class="receipt-row"><span>Poluvreme (1/X/2):</span> <strong id="recM2HT" style="color:#f3d478;">-</strong></div>
+                        <div class="receipt-row"><span>Kraj (1/X/2):</span> <strong id="recM2FT" style="color:#f3d478;">-</strong></div>
+                        <div class="receipt-row"><span>Tačan rezultat:</span> <strong id="recM2Score" style="color:#fff;">-</strong></div>
+                    </div>
+                </div>
+
+                <p style="font-size:12px; color:#a1a1aa; text-align:center; margin-top:8px;">
+                    Svaki gost ima pravo na samo jedan tiket. Srećno 26.12. u kafiću „Gustav“!
+                </p>
+
+                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid #27272a;">
+                    <button id="nextGuestBtn" type="button" class="btn-small-gold">
+                        Unos za drugog gosta
+                    </button>
+                    <button id="resetGuestDeviceBtn" type="button" style="background:none; border:none; color:#a1a1aa; font-size:11.5px; text-decoration:underline; cursor:pointer;">
+                        Otključaj ovaj uređaj
+                    </button>
+                </div>
+            </section>
+
+            <!-- Forma za unos tiketa -->
+            <form id="ticketForm" novalidate>
+                <div class="card">
+                    <div class="guest-info-grid">
+                        <div>
+                            <label for="guestName" class="field-label">Ime gosta *</label>
+                            <input type="text" id="guestName" class="text-input" maxlength="45" placeholder="Upiši svoje ime..." required>
+                        </div>
+                        <div>
+                            <label for="guestPhone" class="field-label">Broj telefona *</label>
+                            <input type="tel" id="guestPhone" class="text-input" maxlength="25" inputmode="tel" autocomplete="tel" placeholder="npr. 064 123 4567" required>
+                        </div>
+                        <div class="clock-box">
+                            <span class="clock-label">Tačno vreme predaje</span>
+                            <span id="liveClock" class="clock-value">--:--:--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="matches-grid">
+                    <!-- Utakmica 1: Newcastle United - Manchester City (Rakija od kruške) -->
+                    <div class="match-card">
+                        <div class="match-top">
+                            <div>
+                                <div class="rakija-tag">ZA RAKIJU OD KRUŠKE</div>
+                                <div class="match-name">NEWCASTLE – MANCHESTER CITY <span class="match-time">(21:00)</span></div>
+                            </div>
+                            <span class="fruit-pill">Kruška</span>
+                        </div>
+
+                        <div>
+                            <div class="pick-section-head">
+                                <span>Poluvreme (1 / X / 2)</span>
+                                <span>Pogodak = 50 ml</span>
+                            </div>
+                            <div class="pick-buttons" data-group="m1_ht">
+                                <button type="button" class="pick-btn" data-val="1">1</button>
+                                <button type="button" class="pick-btn" data-val="X">X</button>
+                                <button type="button" class="pick-btn" data-val="2">2</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="pick-section-head">
+                                <span>Kraj utakmice (1 / X / 2)</span>
+                                <span>Pogodak = 50 ml</span>
+                            </div>
+                            <div class="pick-buttons" data-group="m1_ft">
+                                <button type="button" class="pick-btn" data-val="1">1</button>
+                                <button type="button" class="pick-btn" data-val="X">X</button>
+                                <button type="button" class="pick-btn" data-val="2">2</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="pick-section-head">
+                                <span>Tačan rezultat (kraj)</span>
+                                <span>CELA FLAŠA</span>
+                            </div>
+                            <div class="score-box">
+                                <div class="score-team">
+                                    <label for="m1Home">Newcastle</label>
+                                    <input type="number" id="m1Home" class="score-input" min="0" max="20" inputmode="numeric" placeholder="0">
+                                </div>
+                                <span class="score-colon">:</span>
+                                <div class="score-team">
+                                    <label for="m1Away">Manchester City</label>
+                                    <input type="number" id="m1Away" class="score-input" min="0" max="20" inputmode="numeric" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Utakmica 2: Standard - Royal Union Saint-Gilloise (Rakija od kajsije) -->
+                    <div class="match-card">
+                        <div class="match-top">
+                            <div>
+                                <div class="rakija-tag">ZA RAKIJU OD KAJSIJE</div>
+                                <div class="match-name">STANDARD – ROYAL UNION <span class="match-time">(20:45)</span></div>
+                            </div>
+                            <span class="fruit-pill">Kajsija</span>
+                        </div>
+
+                        <div>
+                            <div class="pick-section-head">
+                                <span>Poluvreme (1 / X / 2)</span>
+                                <span>Pogodak = 50 ml</span>
+                            </div>
+                            <div class="pick-buttons" data-group="m2_ht">
+                                <button type="button" class="pick-btn" data-val="1">1</button>
+                                <button type="button" class="pick-btn" data-val="X">X</button>
+                                <button type="button" class="pick-btn" data-val="2">2</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="pick-section-head">
+                                <span>Kraj utakmice (1 / X / 2)</span>
+                                <span>Pogodak = 50 ml</span>
+                            </div>
+                            <div class="pick-buttons" data-group="m2_ft">
+                                <button type="button" class="pick-btn" data-val="1">1</button>
+                                <button type="button" class="pick-btn" data-val="X">X</button>
+                                <button type="button" class="pick-btn" data-val="2">2</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="pick-section-head">
+                                <span>Tačan rezultat (kraj)</span>
+                                <span>CELA FLAŠA</span>
+                            </div>
+                            <div class="score-box">
+                                <div class="score-team">
+                                    <label for="m2Home">Standard</label>
+                                    <input type="number" id="m2Home" class="score-input" min="0" max="20" inputmode="numeric" placeholder="0">
+                                </div>
+                                <span class="score-colon">:</span>
+                                <div class="score-team">
+                                    <label for="m2Away">Union</label>
+                                    <input type="number" id="m2Away" class="score-input" min="0" max="20" inputmode="numeric" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="submitBtn" type="submit" class="btn-gold-submit">PREDAJ TIKET</button>
+            </form>
+        </main>
+
+        <!-- ========================================================= -->
+        <!-- POGLED 2: CENTRALNI EKRAN ORGANIZATORA                    -->
+        <!-- ========================================================= -->
+        <section id="adminView" class="hidden">
+            <!-- PIN provera -->
+            <div id="adminPinPanel" class="card pin-box">
+                <h2 style="font-size:18px; font-weight:800; color:#f3d478;">Centralni ekran — Organizator</h2>
+                <p style="font-size:13px; color:#a1a1aa; margin-top:6px;">
+                    Unesi PIN kod za pregled pristiglih tiketa uživo, QR kod za goste i obračun dobitnika
+                </p>
+                <div class="pin-row">
+                    <input type="password" id="pinInput" class="text-input" style="max-width:150px; text-align:center; font-weight:800; letter-spacing:0.15em;" inputmode="numeric" maxlength="6" placeholder="PIN">
+                    <button id="unlockPinBtn" type="button" class="btn-small-gold" style="padding:12px 20px;">Otvori</button>
+                </div>
+            </div>
+
+            <!-- Glavni panel organizatora -->
+            <div id="adminPanel" class="hidden">
+                <div class="card admin-toolbar">
+                    <div>
+                        <h2 style="font-size:17px; font-weight:800; color:#f3d478;">
+                            Pristigli tiketi (<span id="ticketCount">0</span>)
+                        </h2>
+                        <p style="font-size:12px; color:#a1a1aa;">Hronološki redosled po vremenu predaje (1, 2, 3...)</p>
+                    </div>
+                    <div class="toolbar-actions">
+                        <button id="openQrBtn" type="button" class="btn-small-dark">QR kod za goste</button>
+                        <button id="copyAllBtn" type="button" class="btn-small-dark">Kopiraj spisak</button>
+                        <button id="exportCsvBtn" type="button" class="btn-small-gold">Izvezi CSV</button>
+                        <button id="clearAllTicketsBtn" type="button" class="btn-del" style="padding:9px 12px; font-size:12px;">Obriši sve</button>
+                    </div>
+                </div>
+
+                <!-- Podešavanje Google Apps Script Web App URL-a i live osvežavanje -->
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                        <strong style="color:#f3d478; font-size:13.5px; text-transform:uppercase;">Google Apps Script (Centralni ekran uživo)</strong>
+                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:#e4e4e7; cursor:pointer;">
+                            <input type="checkbox" id="autoRefreshCheckbox" checked>
+                            <span>Auto-osvežavanje (svakih 5 sek.)</span>
+                        </label>
+                    </div>
+                    <p style="font-size:12px; color:#a1a1aa; margin-bottom:10px;">
+                        Nalepi objavljeni Web App URL (<code>https://script.google.com/macros/s/.../exec</code>) da se tiketi sa telefona gostiju automatski upisuju i osvežavaju na ovom ekranu.
+                    </p>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <input type="url" id="gasUrlInput" class="text-input" style="flex:1; min-width:220px; font-size:13px; padding:10px 12px;" placeholder="https://script.google.com/macros/s/.../exec">
+                        <button id="saveGasUrlBtn" type="button" class="btn-small-gold">Sačuvaj URL</button>
+                        <button id="testGasUrlBtn" type="button" class="btn-small-dark">Testiraj vezu</button>
+                        <button id="refreshNowBtn" type="button" class="btn-small-dark">Osveži sada</button>
+                    </div>
+                </div>
+
+                <!-- QR kod panel za goste -->
+                <div id="qrPanel" class="card qr-panel hidden">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <strong style="color:#f3d478; font-size:14px; text-transform:uppercase;">QR kod za goste — Kafić „Gustav“</strong>
+                        <button id="closeQrBtn" type="button" style="background:none; border:none; color:#a1a1aa; font-size:12px; text-decoration:underline; cursor:pointer;">Zatvori</button>
+                    </div>
+                    <p style="font-size:12.5px; color:#d4d4d8;">Gosti skeniraju ovaj kod telefonom i odmah otvaraju Lulewacha tiket (po potrebi upiši javni <code>https://</code> link ispod):</p>
+                    <div class="qr-frame">
+                        <canvas id="qrCanvas" width="220" height="220" aria-label="QR kod za Lulewacha tiket" style="width:220px; height:220px; display:block;"></canvas>
+                    </div>
+                    <div class="qr-url-row" style="max-width:560px;">
+                        <input type="url" id="qrUrlInput" class="text-input" style="font-size:12px; padding:9px 10px; flex:1; min-width:200px;" placeholder="https://...">
+                        <button id="updateQrBtn" type="button" class="btn-small-dark">Osveži QR</button>
+                        <button id="copyLinkBtn" type="button" class="btn-small-gold">Kopiraj link</button>
+                        <button id="downloadQrBtn" type="button" class="btn-small-dark">Preuzmi PNG</button>
+                    </div>
+                </div>
+
+                <!-- Obračun dobitnika -->
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3 style="font-size:14px; font-weight:800; color:#f3d478; text-transform:uppercase;">Obračun dobitnika</h3>
+                        <button id="clearCalcBtn" type="button" style="background:none; border:none; color:#a1a1aa; font-size:12px; text-decoration:underline; cursor:pointer;">Resetuj</button>
+                    </div>
+
+                    <div class="calc-grid">
+                        <div class="calc-box">
+                            <div style="font-size:12.5px; font-weight:700; color:#f3d478;">1. NEWCASTLE – MANCHESTER CITY (Kruška)</div>
+                            <div class="calc-inputs-row">
+                                <div>
+                                    <label style="font-size:11px; color:#a1a1aa;">Poluvreme</label>
+                                    <select id="actM1HT" class="mini-select">
+                                        <option value="">—</option>
+                                        <option value="1">1</option>
+                                        <option value="X">X</option>
+                                        <option value="2">2</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px; color:#a1a1aa;">Kraj</label>
+                                    <select id="actM1FT" class="mini-select">
+                                        <option value="">—</option>
+                                        <option value="1">1</option>
+                                        <option value="X">X</option>
+                                        <option value="2">2</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px; color:#a1a1aa;">Tačan rez. (NEW:MCI)</label>
+                                    <div style="display:flex; gap:4px; align-items:center;">
+                                        <input type="number" id="actM1H" class="mini-num" min="0" max="20" placeholder="0">
+                                        <span>:</span>
+                                        <input type="number" id="actM1A" class="mini-num" min="0" max="20" placeholder="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="calc-box">
+                            <div style="font-size:12.5px; font-weight:700; color:#f3d478;">2. STANDARD – ROYAL UNION (Kajsija)</div>
+                            <div class="calc-inputs-row">
+                                <div>
+                                    <label style="font-size:11px; color:#a1a1aa;">Poluvreme</label>
+                                    <select id="actM2HT" class="mini-select">
+                                        <option value="">—</option>
+                                        <option value="1">1</option>
+                                        <option value="X">X</option>
+                                        <option value="2">2</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px; color:#a1a1aa;">Kraj</label>
+                                    <select id="actM2FT" class="mini-select">
+                                        <option value="">—</option>
+                                        <option value="1">1</option>
+                                        <option value="X">X</option>
+                                        <option value="2">2</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px; color:#a1a1aa;">Tačan rez. (STA:USG)</label>
+                                    <div style="display:flex; gap:4px; align-items:center;">
+                                        <input type="number" id="actM2H" class="mini-num" min="0" max="20" placeholder="0">
+                                        <span>:</span>
+                                        <input type="number" id="actM2A" class="mini-num" min="0" max="20" placeholder="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="calcWinnersBtn" type="button" class="btn-small-gold" style="width:100%; padding:11px; font-size:13.5px;">
+                        Izračunaj dobitnike
+                    </button>
+
+                    <div id="winnersSummaryBox" class="winners-results-box hidden"></div>
+                </div>
+
+                <!-- Tabela svih tiketa -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Vreme</th>
+                                <th>Ime gosta</th>
+                                <th>Telefon</th>
+                                <th>Newcastle – Man City (1P / K / Rez)</th>
+                                <th>Standard – Union (1P / K / Rez)</th>
+                                <th>Osvojeno</th>
+                                <th>Akcija</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTableBody">
+                            <tr>
+                                <td colspan="8" style="text-align:center; padding:24px; color:#a1a1aa;">
+                                    Još uvek nema predatih tiketa.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>18+ Igrajmo odgovorno • Agricultural Company Ranisavljević</strong></p>
+            <p style="margin-top:4px;">Proslava 10 godina destilerije • Subota, 26.12.2026. • Kafić „Gustav“, Sremčica</p>
+        </footer>
+    </div>
+
+    <!-- Sinhroni skript za momentalno pokretanje UI-ja i localStorage podršku -->
+    <script>
+        (function () {
+            const ADMIN_PIN = '2016';
+            const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzpIYERPEIHUd6JU0iPAfA62DCABPbkee_9_O1gWBT9-4-WvePp7vcUUpQsos15UHLZZA/exec';
+            const STORAGE_TICKETS_KEY = 'lulewacha_gustav_all_tickets_2612_v1';
+            const STORAGE_RECEIPT_KEY = 'lulewacha_gustav_my_receipt_2612_v1';
+            const STORAGE_GAS_URL_KEY = 'lulewacha_gustav_gas_url_v1';
+            const STORAGE_QR_URL_KEY = 'lulewacha_gustav_qr_url_v1';
+
+            // Stanje aplikacije dostupno i Firebase modulu
+            window.LulewachaApp = {
+                tickets: [],
+                firestoreAddTicket: null,
+                firestoreDeleteTicket: null,
+                isCloudConnected: false
+            };
+
+            const picks = { m1_ht: '', m1_ft: '', m2_ht: '', m2_ft: '' };
+            let isAdminUnlocked = false;
+            let isAdminView = false;
+            let autoRefreshTimer = null;
+
+            // Prikaz upozorenja ako je stranica otvorena preko file://
+            if (window.location.protocol === 'file:') {
+                const warnEl = document.getElementById('fileProtocolBanner');
+                if (warnEl) warnEl.classList.add('show');
+            }
+
+            // Pomoćne funkcije za formatiranje i poruke
+            function formatTime(date) {
+                const p = (n) => String(n).padStart(2, '0');
+                return `${p(date.getHours())}:${p(date.getMinutes())}:${p(date.getSeconds())}`;
+            }
+
+            function normalizePhone(rawPhone) {
+                let digits = String(rawPhone || '').replace(/\D+/g, '');
+                if (!digits) return '';
+                if (digits.startsWith('00')) digits = digits.slice(2);
+                if (digits.startsWith('0') && digits.length >= 9) {
+                    digits = '381' + digits.slice(1);
+                }
+                return digits;
+            }
+
+            function showAlert(msg, type) {
+                const el = document.getElementById('alertBox');
+                el.textContent = msg;
+                el.className = 'alert-box show ' + (type === 'success' ? 'success' : 'error');
+                el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            function clearAlert() {
+                const el = document.getElementById('alertBox');
+                el.className = 'alert-box';
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            // Živi digitalni sat
+            function updateClock() {
+                const clockEl = document.getElementById('liveClock');
+                if (clockEl) {
+                    clockEl.textContent = formatTime(new Date());
+                }
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // Učitavanje i čuvanje u localStorage kao pouzdani backup
+            function loadLocalTickets() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_TICKETS_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            window.LulewachaApp.tickets = parsed
+                                .map(t => ({
+                                    ...t,
+                                    phone: t.phone || '',
+                                    phoneKey: t.phoneKey || normalizePhone(t.phone || '')
+                                }))
+                                .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            function saveLocalTickets(list) {
+                try {
+                    localStorage.setItem(STORAGE_TICKETS_KEY, JSON.stringify(list));
+                } catch (e) {}
+            }
+
+            function getGasUrl() {
+                try {
+                    const saved = (localStorage.getItem(STORAGE_GAS_URL_KEY) || '').trim();
+                    return saved || DEFAULT_GAS_URL;
+                } catch (e) {
+                    return DEFAULT_GAS_URL;
+                }
+            }
+
+            function setGasUrl(url) {
+                try {
+                    const cleaned = (url || '').trim();
+                    if (cleaned) localStorage.setItem(STORAGE_GAS_URL_KEY, cleaned);
+                    else localStorage.removeItem(STORAGE_GAS_URL_KEY);
+                } catch (e) {}
+            }
+
+            // Jednostavan i pouzdan generator QR koda (ISO/IEC 18004, byte mode, ECC L, verzije 1–7) na HTML5 canvasu
+            function drawQrCodeOnCanvas(canvas, text) {
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                const dataStr = String(text || 'https://lulewacha-ranisavljevic.github.io/lulewacha-tiket/').slice(0, 140);
+                const bytes = [];
+                for (let i = 0; i < dataStr.length; i++) {
+                    const code = dataStr.charCodeAt(i);
+                    if (code < 0x80) {
+                        bytes.push(code);
+                    } else if (code < 0x800) {
+                        bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+                    } else {
+                        bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+                    }
+                }
+
+                // Kapacitet bajtova za ECC L (verzije 1 do 7)
+                const caps = [0, 17, 32, 53, 78, 106, 134, 154];
+                const totalDataCodewords = [0, 19, 34, 55, 80, 108, 136, 156];
+                const ecCodewordsPerBlock = [0, 7, 10, 15, 20, 26, 18, 20];
+                const numBlocks = [0, 1, 1, 1, 1, 1, 2, 2];
+
+                let version = 0;
+                for (let v = 1; v <= 7; v++) {
+                    if (bytes.length <= caps[v]) {
+                        version = v;
+                        break;
+                    }
+                }
+                if (!version) version = 7;
+
+                const size = version * 4 + 17;
+                const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+                const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+                function placeFinder(r, c) {
+                    for (let dr = -1; dr <= 7; dr++) {
+                        for (let dc = -1; dc <= 7; dc++) {
+                            const rr = r + dr;
+                            const cc = c + dc;
+                            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                            const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                            const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                            const center = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                            matrix[rr][cc] = inBox ? (border || center ? 1 : 0) : 0;
+                            reserved[rr][cc] = true;
+                        }
+                    }
+                }
+
+                placeFinder(0, 0);
+                placeFinder(0, size - 7);
+                placeFinder(size - 7, 0);
+
+                // Timing paterni
+                for (let i = 8; i < size - 8; i++) {
+                    const val = (i % 2 === 0) ? 1 : 0;
+                    if (!reserved[6][i]) { matrix[6][i] = val; reserved[6][i] = true; }
+                    if (!reserved[i][6]) { matrix[i][6] = val; reserved[i][6] = true; }
+                }
+
+                // Alignment šablon za verzije >= 2
+                if (version >= 2) {
+                    const alignPos = version === 2 ? [18] : version === 3 ? [22] : version === 4 ? [26] : version === 5 ? [30] : version === 6 ? [34] : [22, 38];
+                    for (let i = 0; i < alignPos.length; i++) {
+                        for (let j = 0; j < alignPos.length; j++) {
+                            const ar = alignPos[i];
+                            const ac = alignPos[j];
+                            if (reserved[ar][ac]) continue;
+                            for (let dr = -2; dr <= 2; dr++) {
+                                for (let dc = -2; dc <= 2; dc++) {
+                                    const edge = Math.abs(dr) === 2 || Math.abs(dc) === 2;
+                                    const mid = dr === 0 && dc === 0;
+                                    matrix[ar + dr][ac + dc] = (edge || mid) ? 1 : 0;
+                                    reserved[ar + dr][ac + dc] = true;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Dark modul
+                matrix[size - 8][8] = 1;
+                reserved[size - 8][8] = true;
+
+                // Rezerviši format info zone
+                for (let i = 0; i < 9; i++) {
+                    if (i < size) { reserved[8][i] = true; reserved[i][8] = true; }
+                }
+                for (let i = 0; i < 8; i++) {
+                    reserved[size - 1 - i][8] = true;
+                    reserved[8][size - 1 - i] = true;
+                }
+                if (version >= 7) {
+                    for (let i = 0; i < 6; i++) {
+                        for (let j = 0; j < 3; j++) {
+                            reserved[size - 11 + j][i] = true;
+                            reserved[i][size - 11 + j] = true;
+                        }
+                    }
+                }
+
+                // Formiranje bitnog niza podataka (Byte mode = 0100)
+                const bits = [];
+                function pushBits(num, len) {
+                    for (let b = len - 1; b >= 0; b--) {
+                        bits.push((num >> b) & 1);
+                    }
+                }
+
+                const payloadBytes = bytes.slice(0, caps[version]);
+                pushBits(4, 4);
+                pushBits(payloadBytes.length, version <= 9 ? 8 : 16);
+                payloadBytes.forEach(byteVal => pushBits(byteVal, 8));
+
+                const dataBitsCap = totalDataCodewords[version] * 8;
+                const termLen = Math.min(4, dataBitsCap - bits.length);
+                if (termLen > 0) pushBits(0, termLen);
+                while (bits.length % 8 !== 0 && bits.length < dataBitsCap) bits.push(0);
+
+                const padBytes = [0xEC, 0x11];
+                let padIdx = 0;
+                while (bits.length < dataBitsCap) {
+                    pushBits(padBytes[padIdx % 2], 8);
+                    padIdx++;
+                }
+
+                const dataCw = [];
+                for (let i = 0; i < dataBitsCap; i += 8) {
+                    let val = 0;
+                    for (let j = 0; j < 8; j++) val = (val << 1) | bits[i + j];
+                    dataCw.push(val);
+                }
+
+                // GF(256) Reed-Solomon korekcija grešaka
+                const gfExp = new Array(512).fill(0);
+                const gfLog = new Array(256).fill(0);
+                let x = 1;
+                for (let i = 0; i < 255; i++) {
+                    gfExp[i] = x;
+                    gfLog[x] = i;
+                    x <<= 1;
+                    if (x & 0x100) x ^= 0x11d;
+                }
+                for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+
+                function gfMul(a, b) {
+                    if (a === 0 || b === 0) return 0;
+                    return gfExp[(gfLog[a] + gfLog[b]) % 255];
+                }
+
+                function getGeneratorPoly(ecLen) {
+                    let poly = [1];
+                    for (let i = 0; i < ecLen; i++) {
+                        const next = new Array(poly.length + 1).fill(0);
+                        const root = gfExp[i];
+                        for (let j = 0; j < poly.length; j++) {
+                            next[j] ^= poly[j];
+                            next[j + 1] ^= gfMul(poly[j], root);
+                        }
+                        poly = next;
+                    }
+                    return poly;
+                }
+
+                const ecLen = ecCodewordsPerBlock[version];
+                const blocksCount = numBlocks[version];
+                const gen = getGeneratorPoly(ecLen);
+                const dataBlocks = [];
+                const ecBlocks = [];
+
+                let offset = 0;
+                for (let b = 0; b < blocksCount; b++) {
+                    const blockLen = Math.floor(dataCw.length / blocksCount) + (b < (dataCw.length % blocksCount) ? 1 : 0);
+                    const blk = dataCw.slice(offset, offset + blockLen);
+                    offset += blockLen;
+                    dataBlocks.push(blk);
+
+                    const msg = blk.concat(new Array(ecLen).fill(0));
+                    for (let i = 0; i < blk.length; i++) {
+                        const factor = msg[i];
+                        if (factor !== 0) {
+                            for (let j = 0; j < gen.length; j++) {
+                                msg[i + j] ^= gfMul(gen[j], factor);
+                            }
+                        }
+                    }
+                    ecBlocks.push(msg.slice(blk.length));
+                }
+
+                const finalCw = [];
+                const maxDataLen = Math.max(...dataBlocks.map(blk => blk.length));
+                for (let i = 0; i < maxDataLen; i++) {
+                    for (let b = 0; b < blocksCount; b++) {
+                        if (i < dataBlocks[b].length) finalCw.push(dataBlocks[b][i]);
+                    }
+                }
+                for (let i = 0; i < ecLen; i++) {
+                    for (let b = 0; b < blocksCount; b++) {
+                        if (i < ecBlocks[b].length) finalCw.push(ecBlocks[b][i]);
+                    }
+                }
+
+                const allBits = [];
+                finalCw.forEach(cw => {
+                    for (let b = 7; b >= 0; b--) allBits.push((cw >> b) & 1);
+                });
+
+                // Upis bitova u zig-zag kolone (maska 0: (r + c) % 2 === 0)
+                let bitIdx = 0;
+                let dir = -1;
+                for (let col = size - 1; col > 0; col -= 2) {
+                    if (col === 6) col = 5;
+                    let row = dir === -1 ? size - 1 : 0;
+                    while (row >= 0 && row < size) {
+                        for (let cOff = 0; cOff < 2; cOff++) {
+                            const cc = col - cOff;
+                            if (!reserved[row][cc]) {
+                                let bitVal = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                                if ((row + cc) % 2 === 0) bitVal ^= 1;
+                                matrix[row][cc] = bitVal;
+                            }
+                        }
+                        row += dir;
+                    }
+                    dir = -dir;
+                }
+
+                // Format informacije za ECC L (01) i masku 0 (000) -> 01000 sa BCH (15,5) -> 0x77C4
+                const formatBits = 0x77C4;
+                for (let i = 0; i < 15; i++) {
+                    const bit = (formatBits >> (14 - i)) & 1;
+                    if (i < 6) matrix[8][i] = bit;
+                    else if (i === 6) matrix[8][7] = bit;
+                    else if (i === 7) matrix[8][8] = bit;
+                    else if (i === 8) matrix[7][8] = bit;
+                    else matrix[14 - i][8] = bit;
+
+                    if (i < 8) matrix[size - 1 - i][8] = bit;
+                    else matrix[8][size - 15 + i] = bit;
+                }
+
+                // Iscrtavanje na canvas
+                const quietZone = 2;
+                const totalCells = size + quietZone * 2;
+                const scale = Math.max(4, Math.floor(canvas.width / totalCells));
+                const drawSize = totalCells * scale;
+                canvas.width = drawSize;
+                canvas.height = drawSize;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, drawSize, drawSize);
+
+                ctx.fillStyle = '#09090b';
+                for (let r = 0; r < size; r++) {
+                    for (let c = 0; c < size; c++) {
+                        if (matrix[r][c] === 1) {
+                            ctx.fillRect((c + quietZone) * scale, (r + quietZone) * scale, scale, scale);
+                        }
+                    }
+                }
+            }
+
+            // Slanje tiketa u Google Apps Script preko POST-a
+            async function sendTicketToGas(ticketObj) {
+                const gasUrl = getGasUrl();
+                if (!gasUrl || !/^https?:\/\//i.test(gasUrl)) return false;
+
+                const payload = {
+                    dogadjaj: '26.12.2026 Gustav',
+                    utakmica1: 'Newcastle United - Manchester City',
+                    utakmica2: 'Standard - Royal Union Saint-Gilloise',
+                    vremePredaje: ticketObj.timeStr,
+                    timestamp: ticketObj.timestamp,
+                    ime: ticketObj.name,
+                    telefon: ticketObj.phone || '',
+                    telefonKey: ticketObj.phoneKey || '',
+                    komoPoluvreme: ticketObj.m1.ht || '',
+                    komoKraj: ticketObj.m1.ft || '',
+                    komoRezultat: (ticketObj.m1.home !== null && ticketObj.m1.away !== null) ? `${ticketObj.m1.home}:${ticketObj.m1.away}` : '',
+                    betisPoluvreme: ticketObj.m2.ht || '',
+                    betisKraj: ticketObj.m2.ft || '',
+                    betisRezultat: (ticketObj.m2.home !== null && ticketObj.m2.away !== null) ? `${ticketObj.m2.home}:${ticketObj.m2.away}` : ''
+                };
+
+                try {
+                    await fetch(gasUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    return true;
+                } catch (err) {
+                    console.warn('Greška pri slanju u Google Apps Script:', err);
+                    return false;
+                }
+            }
+
+            // Učitavanje tiketa preko GET-a iz Google Apps Script-a i spajanje sa lokalnim tiketima
+            async function fetchTicketsFromGas(showFeedback) {
+                const gasUrl = getGasUrl();
+                if (!gasUrl || !/^https?:\/\//i.test(gasUrl)) {
+                    if (showFeedback) {
+                        showAlert('Unesi i sačuvaj ispravan Google Apps Script Web App URL.', 'error');
+                    }
+                    return;
+                }
+
+                const dot = document.getElementById('syncDot');
+                const text = document.getElementById('syncText');
+
+                try {
+                    const sep = gasUrl.indexOf('?') === -1 ? '?' : '&';
+                    const resp = await fetch(`${gasUrl}${sep}t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    const rows = await resp.json();
+                    if (!Array.isArray(rows)) throw new Error('Neispravan format odgovora');
+
+                    const remoteTickets = rows.map((row, index) => {
+                        let ts = Date.now() + index;
+                        let timeStr = '--:--:--';
+                        if (row.vreme) {
+                            const parsedDate = new Date(row.vreme);
+                            if (!isNaN(parsedDate.getTime())) {
+                                ts = parsedDate.getTime();
+                                timeStr = formatTime(parsedDate);
+                            } else {
+                                timeStr = String(row.vreme);
+                            }
+                        }
+
+                        function parseScore(val) {
+                            if (!val) return { home: null, away: null };
+                            const parts = String(val).split(':');
+                            if (parts.length !== 2) return { home: null, away: null };
+                            const h = parseInt(parts[0].trim(), 10);
+                            const a = parseInt(parts[1].trim(), 10);
+                            return (!isNaN(h) && !isNaN(a)) ? { home: h, away: a } : { home: null, away: null };
+                        }
+
+                        const s1 = parseScore(row.komoRezultat);
+                        const s2 = parseScore(row.betisRezultat);
+                        const phoneVal = String(row.telefon || row.phone || '').trim();
+
+                        return {
+                            id: 'gas_' + index + '_' + String(row.ime || '').toLowerCase().replace(/\s+/g, '_') + '_' + ts,
+                            name: String(row.ime || 'Gost').trim(),
+                            phone: phoneVal,
+                            phoneKey: normalizePhone(phoneVal),
+                            timestamp: ts,
+                            timeStr: timeStr,
+                            m1: { ht: row.komoPoluvreme || '', ft: row.komoKraj || '', home: s1.home, away: s1.away },
+                            m2: { ht: row.betisPoluvreme || '', ft: row.betisKraj || '', home: s2.home, away: s2.away }
+                        };
+                    });
+
+                    const existing = window.LulewachaApp.tickets || [];
+                    const merged = [...remoteTickets];
+
+                    existing.forEach(loc => {
+                        const locPhone = loc.phoneKey || normalizePhone(loc.phone || '');
+                        const alreadyInRemote = merged.some(rem => {
+                            const remPhone = rem.phoneKey || normalizePhone(rem.phone || '');
+                            const samePhone = locPhone && remPhone && locPhone === remPhone;
+                            const sameNameAndTime =
+                                rem.name.toLowerCase() === (loc.name || '').toLowerCase() &&
+                                Math.abs((rem.timestamp || 0) - (loc.timestamp || 0)) < 15000;
+                            return samePhone || sameNameAndTime;
+                        });
+                        if (!alreadyInRemote) {
+                            merged.push(loc);
+                        }
+                    });
+
+                    merged.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                    window.LulewachaApp.tickets = merged;
+                    saveLocalTickets(merged);
+
+                    if (dot) dot.classList.add('online');
+                    if (text) text.textContent = `Uživo GAS (${merged.length})`;
+
+                    if (typeof window.renderAdminDashboard === 'function') {
+                        window.renderAdminDashboard();
+                    }
+                    if (showFeedback) {
+                        showAlert(`Osveženo! Ukupno tiketa u pregledu: ${merged.length}.`, 'success');
+                    }
+                } catch (err) {
+                    console.warn('Greška pri preuzimanju tiketa:', err);
+                    if (showFeedback) {
+                        showAlert('Nije uspelo preuzimanje tiketa sa Apps Script linka. Proveri dozvole („Anyone“).', 'error');
+                    }
+                }
+            }
+
+            function syncAutoRefreshLoop() {
+                if (autoRefreshTimer) {
+                    clearInterval(autoRefreshTimer);
+                    autoRefreshTimer = null;
+                }
+                const cb = document.getElementById('autoRefreshCheckbox');
+                const gasUrl = getGasUrl();
+                if (isAdminUnlocked && cb && cb.checked && gasUrl) {
+                    autoRefreshTimer = setInterval(() => {
+                        fetchTicketsFromGas(false);
+                    }, 5000);
+                }
+            }
+
+            // Otvaranje / zatvaranje pravila igre
+            document.getElementById('toggleRulesBtn').addEventListener('click', function () {
+                const body = document.getElementById('rulesBody');
+                const txt = document.getElementById('rulesToggleText');
+                const hidden = body.classList.toggle('hidden');
+                txt.textContent = hidden ? 'Prikaži' : 'Sakrij';
+            });
+
+            // Izbor dugmadi 1 / X / 2
+            document.querySelectorAll('.pick-buttons').forEach(function (group) {
+                const groupName = group.getAttribute('data-group');
+                group.querySelectorAll('.pick-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const val = btn.getAttribute('data-val');
+                        if (picks[groupName] === val) {
+                            picks[groupName] = '';
+                            btn.classList.remove('active');
+                        } else {
+                            picks[groupName] = val;
+                            group.querySelectorAll('.pick-btn').forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // Prikaz potvrde predatog tiketa
+            function renderReceipt(t) {
+                document.getElementById('recName').textContent = t.name;
+                document.getElementById('recPhone').textContent = t.phone || '—';
+                document.getElementById('recTime').textContent = t.timeStr;
+                document.getElementById('recM1HT').textContent = t.m1.ht || 'Nije igrano';
+                document.getElementById('recM1FT').textContent = t.m1.ft || 'Nije igrano';
+                document.getElementById('recM1Score').textContent =
+                    (t.m1.home !== null && t.m1.away !== null) ? `${t.m1.home}:${t.m1.away}` : 'Nije igrano';
+
+                document.getElementById('recM2HT').textContent = t.m2.ht || 'Nije igrano';
+                document.getElementById('recM2FT').textContent = t.m2.ft || 'Nije igrano';
+                document.getElementById('recM2Score').textContent =
+                    (t.m2.home !== null && t.m2.away !== null) ? `${t.m2.home}:${t.m2.away}` : 'Nije igrano';
+
+                document.getElementById('ticketForm').classList.add('hidden');
+                document.getElementById('receiptSection').classList.remove('hidden');
+            }
+
+            // Provera da li je uređaj već predao tiket
+            function checkExistingDeviceReceipt() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_RECEIPT_KEY);
+                    if (raw) {
+                        const saved = JSON.parse(raw);
+                        if (saved && saved.name) {
+                            renderReceipt(saved);
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // Slanje tiketa
+            document.getElementById('ticketForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                clearAlert();
+
+                try {
+                    if (localStorage.getItem(STORAGE_RECEIPT_KEY)) {
+                        showAlert('Sa ovog telefona je već predat tiket. Svaki gost ima pravo na samo jedan tiket.', 'error');
+                        checkExistingDeviceReceipt();
+                        return;
+                    }
+                } catch (err) {}
+
+                const nameInput = document.getElementById('guestName');
+                const phoneInput = document.getElementById('guestPhone');
+                const guestName = nameInput.value.trim();
+                const guestPhone = phoneInput.value.trim();
+                const phoneKey = normalizePhone(guestPhone);
+
+                if (!guestName) {
+                    showAlert('Upiši svoje ime pre predaje tiketa.', 'error');
+                    nameInput.focus();
+                    return;
+                }
+
+                if (!phoneKey || phoneKey.length < 8) {
+                    showAlert('Upiši ispravan broj telefona (merodavan za proveru duplih tiketa).', 'error');
+                    phoneInput.focus();
+                    return;
+                }
+
+                const m1H = document.getElementById('m1Home').value.trim();
+                const m1A = document.getElementById('m1Away').value.trim();
+                const m2H = document.getElementById('m2Home').value.trim();
+                const m2A = document.getElementById('m2Away').value.trim();
+
+                if ((m1H !== '' && m1A === '') || (m1H === '' && m1A !== '')) {
+                    showAlert('Za utakmicu Newcastle – Manchester City upiši oba broja za tačan rezultat ili ostavi oba prazna.', 'error');
+                    return;
+                }
+                if ((m2H !== '' && m2A === '') || (m2H === '' && m2A !== '')) {
+                    showAlert('Za utakmicu Standard – Royal Union upiši oba broja za tačan rezultat ili ostavi oba prazna.', 'error');
+                    return;
+                }
+
+                const hasTip = picks.m1_ht || picks.m1_ft || (m1H !== '' && m1A !== '') ||
+                               picks.m2_ht || picks.m2_ft || (m2H !== '' && m2A !== '');
+                if (!hasTip) {
+                    showAlert('Odigraj bar jedan tip (poluvreme, kraj ili tačan rezultat) pre predaje tiketa.', 'error');
+                    return;
+                }
+
+                const duplicatePhone = window.LulewachaApp.tickets.find(
+                    t => (t.phoneKey || normalizePhone(t.phone || '')) === phoneKey
+                );
+                if (duplicatePhone) {
+                    showAlert(`Tiket sa ovim brojem telefona je već predat (${duplicatePhone.name}, ${duplicatePhone.timeStr}). Jedan tiket po gostu.`, 'error');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'SLANJE TIKETA...';
+
+                const now = new Date();
+                const ticketObj = {
+                    id: 'local_' + now.getTime() + '_' + Math.random().toString(36).slice(2, 7),
+                    name: guestName,
+                    phone: guestPhone,
+                    phoneKey: phoneKey,
+                    timestamp: now.getTime(),
+                    timeStr: formatTime(now),
+                    m1: {
+                        ht: picks.m1_ht || '',
+                        ft: picks.m1_ft || '',
+                        home: m1H !== '' ? parseInt(m1H, 10) : null,
+                        away: m1A !== '' ? parseInt(m1A, 10) : null
+                    },
+                    m2: {
+                        ht: picks.m2_ht || '',
+                        ft: picks.m2_ft || '',
+                        home: m2H !== '' ? parseInt(m2H, 10) : null,
+                        away: m2A !== '' ? parseInt(m2A, 10) : null
+                    }
+                };
+
+                window.LulewachaApp.tickets.push(ticketObj);
+                window.LulewachaApp.tickets.sort((a, b) => a.timestamp - b.timestamp);
+                saveLocalTickets(window.LulewachaApp.tickets);
+
+                try {
+                    localStorage.setItem(STORAGE_RECEIPT_KEY, JSON.stringify(ticketObj));
+                } catch (e) {}
+
+                await sendTicketToGas(ticketObj);
+
+                if (typeof window.LulewachaApp.firestoreAddTicket === 'function') {
+                    try {
+                        const cloudId = await window.LulewachaApp.firestoreAddTicket(ticketObj);
+                        if (cloudId) {
+                            ticketObj.id = cloudId;
+                            localStorage.setItem(STORAGE_RECEIPT_KEY, JSON.stringify(ticketObj));
+                        }
+                    } catch (err) {
+                        console.warn('Sačuvano lokalno, sinhronizacija na čekanju:', err);
+                    }
+                }
+
+                renderReceipt(ticketObj);
+                showAlert('Tiket je uspešno predat! Srećno 26.12. u kafiću „Gustav“!', 'success');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'PREDAJ TIKET';
+            });
+
+            // Reset forme za unos sledećeg gosta
+            function resetFormForNextGuest() {
+                try {
+                    localStorage.removeItem(STORAGE_RECEIPT_KEY);
+                } catch (e) {}
+                clearAlert();
+                document.getElementById('ticketForm').reset();
+                picks.m1_ht = '';
+                picks.m1_ft = '';
+                picks.m2_ht = '';
+                picks.m2_ft = '';
+                document.querySelectorAll('.pick-btn').forEach(b => b.classList.remove('active'));
+                document.getElementById('receiptSection').classList.add('hidden');
+                document.getElementById('ticketForm').classList.remove('hidden');
+                const nameEl = document.getElementById('guestName');
+                if (nameEl) nameEl.focus();
+            }
+
+            document.getElementById('nextGuestBtn').addEventListener('click', resetFormForNextGuest);
+            document.getElementById('resetGuestDeviceBtn').addEventListener('click', resetFormForNextGuest);
+
+            // Prebacivanje između pogleda za goste i centralnog ekrana organizatora
+            document.getElementById('toggleViewBtn').addEventListener('click', function () {
+                clearAlert();
+                isAdminView = !isAdminView;
+                const guestView = document.getElementById('guestView');
+                const adminView = document.getElementById('adminView');
+                const label = document.getElementById('toggleViewLabel');
+
+                if (isAdminView) {
+                    guestView.classList.add('hidden');
+                    adminView.classList.remove('hidden');
+                    label.textContent = 'Nazad na tiket za goste';
+                    if (isAdminUnlocked) {
+                        document.getElementById('adminPinPanel').classList.add('hidden');
+                        document.getElementById('adminPanel').classList.remove('hidden');
+                        window.renderAdminDashboard();
+                    } else {
+                        document.getElementById('adminPinPanel').classList.remove('hidden');
+                        document.getElementById('adminPanel').classList.add('hidden');
+                        document.getElementById('pinInput').focus();
+                    }
+                } else {
+                    adminView.classList.add('hidden');
+                    guestView.classList.remove('hidden');
+                    label.textContent = 'Centralni ekran / Organizator';
+                }
+            });
+
+            // Provera PIN-a
+            function handlePinUnlock() {
+                const pin = document.getElementById('pinInput').value.trim();
+                if (pin === ADMIN_PIN) {
+                    clearAlert();
+                    isAdminUnlocked = true;
+                    document.getElementById('adminPinPanel').classList.add('hidden');
+                    document.getElementById('adminPanel').classList.remove('hidden');
+                    document.getElementById('gasUrlInput').value = getGasUrl();
+                    setupQrCode();
+                    window.renderAdminDashboard();
+                    syncAutoRefreshLoop();
+                    if (getGasUrl()) {
+                        fetchTicketsFromGas(false);
+                    }
+                } else {
+                    showAlert('Pogrešan PIN kod.', 'error');
+                }
+            }
+
+            document.getElementById('unlockPinBtn').addEventListener('click', handlePinUnlock);
+            document.getElementById('pinInput').addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handlePinUnlock();
+                }
+            });
+
+            // Dugmad za Google Apps Script podešavanje i osvežavanje
+            document.getElementById('saveGasUrlBtn').addEventListener('click', function () {
+                const val = document.getElementById('gasUrlInput').value.trim();
+                setGasUrl(val);
+                syncAutoRefreshLoop();
+                showAlert(val ? 'Google Apps Script URL je sačuvan.' : 'Vraćen podrazumevani Google Apps Script URL.', 'success');
+                if (getGasUrl()) fetchTicketsFromGas(true);
+            });
+
+            document.getElementById('testGasUrlBtn').addEventListener('click', function () {
+                const val = document.getElementById('gasUrlInput').value.trim();
+                if (val) setGasUrl(val);
+                fetchTicketsFromGas(true);
+            });
+
+            document.getElementById('refreshNowBtn').addEventListener('click', function () {
+                fetchTicketsFromGas(true);
+            });
+
+            document.getElementById('autoRefreshCheckbox').addEventListener('change', syncAutoRefreshLoop);
+
+            // QR kod panel
+            function setupQrCode(customUrl) {
+                const input = document.getElementById('qrUrlInput');
+                const canvas = document.getElementById('qrCanvas');
+                let targetUrl = typeof customUrl === 'string' && customUrl.trim() ? customUrl.trim() : '';
+
+                if (!targetUrl) {
+                    try {
+                        targetUrl = (localStorage.getItem(STORAGE_QR_URL_KEY) || '').trim();
+                    } catch (e) {}
+                }
+                if (!targetUrl) {
+                    targetUrl = window.location.href;
+                }
+
+                input.value = targetUrl;
+                drawQrCodeOnCanvas(canvas, targetUrl);
+            }
+
+            document.getElementById('openQrBtn').addEventListener('click', function () {
+                const panel = document.getElementById('qrPanel');
+                const hidden = panel.classList.toggle('hidden');
+                if (!hidden) setupQrCode();
+            });
+
+            document.getElementById('updateQrBtn').addEventListener('click', function () {
+                const val = document.getElementById('qrUrlInput').value.trim();
+                try {
+                    if (val) localStorage.setItem(STORAGE_QR_URL_KEY, val);
+                    else localStorage.removeItem(STORAGE_QR_URL_KEY);
+                } catch (e) {}
+                setupQrCode(val || window.location.href);
+                showAlert('QR kod je osvežen sa novim linkom.', 'success');
+            });
+
+            document.getElementById('closeQrBtn').addEventListener('click', function () {
+                document.getElementById('qrPanel').classList.add('hidden');
+            });
+
+            document.getElementById('copyLinkBtn').addEventListener('click', function () {
+                const input = document.getElementById('qrUrlInput');
+                input.select();
+                try {
+                    document.execCommand('copy');
+                    showAlert('Link stranice je kopiran!', 'success');
+                } catch (e) {
+                    showAlert('Kopiraj link ručno iz polja iznad.', 'error');
+                }
+            });
+
+            document.getElementById('downloadQrBtn').addEventListener('click', function () {
+                const canvas = document.getElementById('qrCanvas');
+                if (!canvas) return;
+                try {
+                    const dataUrl = canvas.toDataURL('image/png');
+                    const a = document.createElement('a');
+                    a.href = dataUrl;
+                    a.download = 'lulewacha-tiket-qr-gustav-2612.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showAlert('QR kod je preuzet kao PNG fajl.', 'success');
+                } catch (e) {
+                    showAlert('Nije uspelo preuzimanje PNG slike QR koda.', 'error');
+                }
+            });
+
+            // Brisanje svih tiketa (reset test podataka)
+            document.getElementById('clearAllTicketsBtn').addEventListener('click', function () {
+                window.LulewachaApp.tickets = [];
+                saveLocalTickets([]);
+                try {
+                    localStorage.removeItem(STORAGE_RECEIPT_KEY);
+                } catch (e) {}
+                window.renderAdminDashboard();
+                showAlert('Lokalno sačuvani tiketi su obrisani.', 'success');
+            });
+
+            // Logika obračuna dobitnika (50 ml i 2 cele flaše)
+            function findBottleWinner(tickets, matchKey, realH, realA) {
+                if (realH === null || realA === null || isNaN(realH) || isNaN(realA)) return null;
+                const candidates = tickets.filter(
+                    t => t[matchKey] && t[matchKey].home !== null && t[matchKey].away !== null
+                );
+                if (candidates.length === 0) return null;
+
+                const exact = candidates.find(t => t[matchKey].home === realH && t[matchKey].away === realA);
+                if (exact) {
+                    return { ticketId: exact.id, name: exact.name, timeStr: exact.timeStr, reason: 'Tačan rezultat' };
+                }
+
+                let best = null;
+                let minDiff = Infinity;
+                candidates.forEach(t => {
+                    const diff = Math.abs(t[matchKey].home - realH) + Math.abs(t[matchKey].away - realA);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        best = t;
+                    }
+                });
+
+                if (best) {
+                    return { ticketId: best.id, name: best.name, timeStr: best.timeStr, reason: `Najsličniji rezultat (${best[matchKey].home}:${best[matchKey].away})` };
+                }
+                return null;
+            }
+
+            window.renderAdminDashboard = function () {
+                const tickets = window.LulewachaApp.tickets || [];
+                document.getElementById('ticketCount').textContent = tickets.length;
+
+                const actM1HT = document.getElementById('actM1HT').value;
+                const actM1FT = document.getElementById('actM1FT').value;
+                const m1HVal = document.getElementById('actM1H').value.trim();
+                const m1AVal = document.getElementById('actM1A').value.trim();
+                const actM1H = m1HVal !== '' ? parseInt(m1HVal, 10) : null;
+                const actM1A = m1AVal !== '' ? parseInt(m1AVal, 10) : null;
+
+                const actM2HT = document.getElementById('actM2HT').value;
+                const actM2FT = document.getElementById('actM2FT').value;
+                const m2HVal = document.getElementById('actM2H').value.trim();
+                const m2AVal = document.getElementById('actM2A').value.trim();
+                const actM2H = m2HVal !== '' ? parseInt(m2HVal, 10) : null;
+                const actM2A = m2AVal !== '' ? parseInt(m2AVal, 10) : null;
+
+                const bottle1 = findBottleWinner(tickets, 'm1', actM1H, actM1A);
+                const bottle2 = findBottleWinner(tickets, 'm2', actM2H, actM2A);
+
+                const tbody = document.getElementById('ticketsTableBody');
+                if (tickets.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:#a1a1aa;">Još uvek nema predatih tiketa.</td></tr>';
+                    return;
+                }
+
+                const winners50List = [];
+                tbody.innerHTML = tickets.map(function (t, idx) {
+                    const prizes = [];
+                    if (actM1HT && t.m1.ht === actM1HT) prizes.push('50 ml kruške (1P)');
+                    if (actM1FT && t.m1.ft === actM1FT) prizes.push('50 ml kruške (Kraj)');
+                    if (bottle1 && bottle1.ticketId === t.id) prizes.push('CELA FLAŠA KRUŠKE');
+
+                    if (actM2HT && t.m2.ht === actM2HT) prizes.push('50 ml kajsije (1P)');
+                    if (actM2FT && t.m2.ft === actM2FT) prizes.push('50 ml kajsije (Kraj)');
+                    if (bottle2 && bottle2.ticketId === t.id) prizes.push('CELA FLAŠA KAJSIJE');
+
+                    if (prizes.length > 0) {
+                        winners50List.push(`<strong>${escapeHtml(t.name)}</strong> (${t.timeStr}): ${prizes.join(', ')}`);
+                    }
+
+                    const s1 = (t.m1.home !== null && t.m1.away !== null) ? `${t.m1.home}:${t.m1.away}` : '—';
+                    const s2 = (t.m2.home !== null && t.m2.away !== null) ? `${t.m2.home}:${t.m2.away}` : '—';
+                    const prizeHtml = prizes.length > 0
+                        ? prizes.map(p => `<span class="prize-tag">${p}</span>`).join('')
+                        : '<span style="color:#71717a;">—</span>';
+
+                    return `
+                        <tr class="${prizes.length > 0 ? 'winner-row' : ''}">
+                            <td><strong>#${idx + 1}</strong></td>
+                            <td style="font-family:monospace; color:#f3d478;">${escapeHtml(t.timeStr)}</td>
+                            <td><strong>${escapeHtml(t.name)}</strong></td>
+                            <td style="font-family:monospace;">${escapeHtml(t.phone || '—')}</td>
+                            <td>1P: <strong>${t.m1.ht || '-'}</strong> | K: <strong>${t.m1.ft || '-'}</strong> | Rez: <strong>${s1}</strong></td>
+                            <td>1P: <strong>${t.m2.ht || '-'}</strong> | K: <strong>${t.m2.ft || '-'}</strong> | Rez: <strong>${s2}</strong></td>
+                            <td>${prizeHtml}</td>
+                            <td><button type="button" class="btn-del" data-del-id="${escapeHtml(t.id)}">Obriši</button></td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.btn-del').forEach(function (btn) {
+                    btn.addEventListener('click', async function () {
+                        const delId = btn.getAttribute('data-del-id');
+                        window.LulewachaApp.tickets = window.LulewachaApp.tickets.filter(item => item.id !== delId);
+                        saveLocalTickets(window.LulewachaApp.tickets);
+                        if (typeof window.LulewachaApp.firestoreDeleteTicket === 'function' && !delId.startsWith('local_')) {
+                            try {
+                                await window.LulewachaApp.firestoreDeleteTicket(delId);
+                            } catch (e) {}
+                        }
+                        window.renderAdminDashboard();
+                    });
+                });
+
+                return { bottle1, bottle2, winners50List };
+            };
+
+            document.getElementById('calcWinnersBtn').addEventListener('click', function () {
+                const res = window.renderAdminDashboard();
+                const box = document.getElementById('winnersSummaryBox');
+                if (!res) return;
+
+                const lines = [];
+                if (res.bottle1) {
+                    lines.push(`<div>🏆 <strong>CELA FLAŠA KRUŠKE (Newcastle – Man City):</strong> ${escapeHtml(res.bottle1.name)} (${res.bottle1.timeStr}) — <em>${res.bottle1.reason}</em></div>`);
+                }
+                if (res.bottle2) {
+                    lines.push(`<div>🏆 <strong>CELA FLAŠA KAJSIJE (Standard – Royal Union):</strong> ${escapeHtml(res.bottle2.name)} (${res.bottle2.timeStr}) — <em>${res.bottle2.reason}</em></div>`);
+                }
+                if (res.winners50List.length > 0) {
+                    lines.push(`<div style="margin-top:8px;">🥃 <strong>Svi dobitnici na tiketu:</strong><br>${res.winners50List.join('<br>')}</div>`);
+                } else {
+                    lines.push('<div style="color:#a1a1aa;">Nema dobitnika za trenutno unete ishode.</div>');
+                }
+
+                box.innerHTML = lines.join('');
+                box.classList.remove('hidden');
+            });
+
+            document.getElementById('clearCalcBtn').addEventListener('click', function () {
+                ['actM1HT', 'actM1FT', 'actM1H', 'actM1A', 'actM2HT', 'actM2FT', 'actM2H', 'actM2A'].forEach(id => {
+                    document.getElementById(id).value = '';
+                });
+                document.getElementById('winnersSummaryBox').classList.add('hidden');
+                window.renderAdminDashboard();
+            });
+
+            // Kopiranje spiska
+            document.getElementById('copyAllBtn').addEventListener('click', function () {
+                const tickets = window.LulewachaApp.tickets;
+                if (tickets.length === 0) {
+                    showAlert('Nema predatih tiketa za kopiranje.', 'error');
+                    return;
+                }
+                const lines = tickets.map((t, i) => {
+                    const s1 = (t.m1.home !== null && t.m1.away !== null) ? `${t.m1.home}:${t.m1.away}` : '-';
+                    const s2 = (t.m2.home !== null && t.m2.away !== null) ? `${t.m2.home}:${t.m2.away}` : '-';
+                    return `${i + 1}. ${t.name} [${t.phone || '-'}] (${t.timeStr}) | Newcastle-Man City: 1P=${t.m1.ht || '-'}, K=${t.m1.ft || '-'}, Rez=${s1} | Standard-Union: 1P=${t.m2.ht || '-'}, K=${t.m2.ft || '-'}, Rez=${s2}`;
+                });
+                const ta = document.createElement('textarea');
+                ta.value = 'LULEWACHA TIKET — Kafić „Gustav“ (26. 12. 2026.)\n\n' + lines.join('\n');
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showAlert('Spisak svih tiketa je kopiran!', 'success');
+                } catch (e) {
+                    showAlert('Kopiranje nije uspelo.', 'error');
+                }
+                document.body.removeChild(ta);
+            });
+
+            // Izvoz u CSV
+            document.getElementById('exportCsvBtn').addEventListener('click', function () {
+                const tickets = window.LulewachaApp.tickets;
+                if (tickets.length === 0) {
+                    showAlert('Nema predatih tiketa za izvoz.', 'error');
+                    return;
+                }
+                const header = 'Redni broj,Vreme predaje,Ime gosta,Telefon,Newcastle-Man City 1P,Newcastle-Man City Kraj,Newcastle-Man City Rezultat,Standard-Union 1P,Standard-Union Kraj,Standard-Union Rezultat\n';
+                const rows = tickets.map((t, i) => {
+                    const s1 = (t.m1.home !== null && t.m1.away !== null) ? `${t.m1.home}:${t.m1.away}` : '';
+                    const s2 = (t.m2.home !== null && t.m2.away !== null) ? `${t.m2.home}:${t.m2.away}` : '';
+                    const safeName = `"${String(t.name || '').replace(/"/g, '""')}"`;
+                    const safePhone = `"${String(t.phone || '').replace(/"/g, '""')}"`;
+                    return `${i + 1},${t.timeStr},${safeName},${safePhone},${t.m1.ht || ''},${t.m1.ft || ''},${s1},${t.m2.ht || ''},${t.m2.ft || ''},${s2}`;
+                }).join('\n');
+
+                const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'lulewacha-tiket-gustav-26122026.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+
+            // Inicijalizacija odmah po učitavanju DOM-a
+            loadLocalTickets();
+            checkExistingDeviceReceipt();
+        })();
+    </script>
+
+    <!-- Asinhroni Firebase modul (učitava se NAKON što je cela stranica već vidljiva) -->
+    <script type="module">
+        async function startCloudSync() {
+            const dot = document.getElementById('syncDot');
+            const text = document.getElementById('syncText');
+
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                return;
+            }
+
+            try {
+                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'lulewacha-gustav-26122026';
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const user = auth.currentUser;
+                if (!user) return;
+
+                const ticketsCol = collection(db, 'artifacts', appId, 'public', 'data', 'tickets');
+
+                window.LulewachaApp.firestoreAddTicket = async (ticketObj) => {
+                    const docRef = await addDoc(ticketsCol, {
+                        name: ticketObj.name,
+                        phone: ticketObj.phone || '',
+                        phoneKey: ticketObj.phoneKey || '',
+                        timestamp: ticketObj.timestamp,
+                        timeStr: ticketObj.timeStr,
+                        m1: ticketObj.m1,
+                        m2: ticketObj.m2,
+                        createdAt: serverTimestamp(),
+                        uid: user.uid
+                    });
+                    return docRef.id;
+                };
+
+                window.LulewachaApp.firestoreDeleteTicket = async (docId) => {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tickets', docId));
+                };
+
+                onSnapshot(
+                    ticketsCol,
+                    (snapshot) => {
+                        const cloudList = [];
+                        snapshot.forEach((docSnap) => {
+                            const d = docSnap.data();
+                            const ts = (d.createdAt && typeof d.createdAt.toMillis === 'function')
+                                ? d.createdAt.toMillis()
+                                : (d.timestamp || 0);
+                            cloudList.push({
+                                id: docSnap.id,
+                                name: d.name || 'Gost',
+                                phone: d.phone || '',
+                                phoneKey: d.phoneKey || '',
+                                timestamp: ts,
+                                timeStr: d.timeStr || '--:--:--',
+                                m1: d.m1 || { ht: '', ft: '', home: null, away: null },
+                                m2: d.m2 || { ht: '', ft: '', home: null, away: null }
+                            });
+                        });
+
+                        cloudList.sort((a, b) => a.timestamp - b.timestamp);
+                        window.LulewachaApp.tickets = cloudList;
+                        window.LulewachaApp.isCloudConnected = true;
+
+                        try {
+                            localStorage.setItem('lulewacha_gustav_all_tickets_2612_v1', JSON.stringify(cloudList));
+                        } catch (e) {}
+
+                        if (dot) dot.classList.add('online');
+                        if (text) text.textContent = `Uživo sinhronizovano (${cloudList.length})`;
+
+                        if (typeof window.renderAdminDashboard === 'function') {
+                            window.renderAdminDashboard();
+                        }
+                    },
+                    (err) => {
+                        console.warn('Firestore listener greška:', err);
+                    }
+                );
+            } catch (err) {
+                console.warn('Rad u lokalnom režimu (offline):', err);
+            }
+        }
+
+        if (document.readyState === 'complete') {
+            startCloudSync();
+        } else {
+            window.addEventListener('load', startCloudSync);
+        }
+    </script>
+</body>
+</html>
